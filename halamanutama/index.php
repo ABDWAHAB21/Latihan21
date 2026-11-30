@@ -1,4 +1,7 @@
-
+<?php include __DIR__ . '/booking_popup.php'; ?>
+<script src="booking.js"></script>
+</body>
+</html>
 
 
 <!DOCTYPE html>
@@ -11,7 +14,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
     <nav>
         <div class="logo"><img src="asset/saya.png" alt="Foto Profil" loading="lazy"></div>
@@ -45,8 +47,8 @@
         <article class="card">
         <div class="card__gambar">
              <img src="asset/VERLINA1.jpeg" alt="Tipe L6">
-            <span class="panah panah--kiri">‹</span>
-            <span class="panah panah--kanan">›</span>
+            <span class="panah panah--kiri"></span>
+            <span class="panah panah--kanan"></span>
             <div class="titik"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="card__isi">
@@ -61,7 +63,7 @@
             </ul>
             <div class="aksi">
             <a class="btn btn--garis" href="#">Detail Unit</a>
-            <a class="btn btn--isi" href="https://wa.me/628123456789">Booking</a>
+            <a href="#" data-booking data-rumah="Tipe L6" class="btn btn--isi">Booking</a>
             </div>
         </div>
         </article>
@@ -69,8 +71,8 @@
         <article class="card">
         <div class="card__gambar">
             <img src="asset/VERLINA1.jpeg" alt="Tipe L7">   
-            <span class="panah panah--kiri">‹</span>
-            <span class="panah panah--kanan">›</span>
+            <span class="panah panah--kiri"></span>
+            <span class="panah panah--kanan"></span>
             <div class="titik"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="card__isi">
@@ -85,7 +87,7 @@
             </ul>
             <div class="aksi">
             <a class="btn btn--garis" href="#">Detail Unit</a>
-            <a class="btn btn--isi" href="https://wa.me/628123456789">Booking</a>
+            <a href="#" data-booking data-rumah="Tipe L7" class="btn btn--isi">Booking</a>
             </div>
         </div>
         </article>
@@ -109,7 +111,7 @@
             </ul>
             <div class="aksi">
             <a class="btn btn--garis" href="#">Detail Unit</a>
-            <a class="btn btn--isi" href="https://wa.me/628123456789">Booking</a>
+            <a href="#" data-booking data-rumah="Tipe L8" class="btn btn--isi">Booking</a>
             </div>
         </div>
         </article>
@@ -167,5 +169,8 @@
         wadahGambar.addEventListener('pointerup', selesaiGeser);
         wadahGambar.addEventListener('pointercancel', selesaiGeser);
     });
+
+// bagian popup
+
 </script>
 </body>

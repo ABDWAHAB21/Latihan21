@@ -1,0 +1,23 @@
+body { font-family: 'Inter', Arial, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; color: #222; }
+.rm-wrap { max-width: 1000px; margin: 0 auto; }
+.rm-atas { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.rm-btn { display: inline-block; padding: 9px 14px; border: none; border-radius: 8px; background: #0d6efd; color: #fff; text-decoration: none; font-size: 14px; cursor: pointer; }
+.rm-btn.abu { background: #6c757d; }
+.rm-btn.merah { background: #dc3545; }
+.rm-notif { padding: 10px 14px; border-radius: 8px; background: #d1e7dd; color: #0f5132; margin-bottom: 14px; }
+.rm-error { padding: 10px 14px; border-radius: 8px; background: #f8d7da; color: #842029; margin-bottom: 14px; }
+.rm-tabel-wrap { overflow-x: auto; background: #fff; border-radius: 10px; }
+.rm-tabel { width: 100%; border-collapse: collapse; min-width: 760px; }
+.rm-tabel th, .rm-tabel td { padding: 10px; border-bottom: 1px solid #e5e5e5; text-align: left; font-size: 14px; vertical-align: middle; }
+.rm-tabel img { width: 90px; height: 64px; object-fit: cover; border-radius: 6px; }
+.rm-form { background: #fff; padding: 20px; border-radius: 10px; }
+.rm-field { margin-bottom: 14px; }
+.rm-field label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.rm-field input, .rm-field select, .rm-field textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; box-sizing: border-box; font-family: inherit; }
+.rm-field input[type=checkbox] { width: auto; }
+.rm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.rm-foto-lama { width: 160px; border-radius: 8px; display: block; margin-bottom: 8px; }
+.rm-galeri { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.rm-galeri-item { width: 110px; font-weight: 400 !important; }
+.rm-galeri-item img { width: 110px; height: 80px; object-fit: cover; border-radius: 6px; display: block; }
+.rm-galeri-item span { font-size: 12px; display: flex; align-items: center; gap: 4px; margin-top: 4px; }
