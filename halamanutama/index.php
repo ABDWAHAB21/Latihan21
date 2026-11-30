@@ -1,9 +1,54 @@
-<?php include __DIR__ . '/booking_popup.php'; ?>
-<script src="booking.js"></script>
-</body>
-</html>
+<?php
+require_once __DIR__ . '/../koneksi/koneksi.php';
 
+// Mengubah 1700000000 menjadi "Rp 1,7 Miliar"
+function formatHarga($harga)
+{
+    $harga = (int) $harga;
+    if ($harga >= 1000000000) {
+        $m = rtrim(rtrim(number_format($harga / 1000000000, 2, ',', '.'), '0'), ',');
+        return 'Rp ' . $m . ' Miliar';
+    }
+    if ($harga >= 1000000) {
+        $j = rtrim(rtrim(number_format($harga / 1000000, 1, ',', '.'), '0'), ',');
+        return 'Rp ' . $j . ' Juta';
+    }
+    return 'Rp ' . number_format($harga, 0, ',', '.');
+}
 
+// Semua rumah yang tersedia
+$daftarRumah = [];
+$q = mysqli_query($koneksi, "SELECT * FROM perumahan WHERE status = 'tersedia' ORDER BY id DESC");
+if ($q) {
+    while ($row = mysqli_fetch_assoc($q)) {
+        $daftarRumah[] = $row;
+    }
+}
+
+// Semua foto tambahan, dikelompokkan per rumah
+$fotoTambahan = [];
+$qf = mysqli_query($koneksi, 'SELECT rumah_id, nama_file FROM rumah_foto ORDER BY id');
+if ($qf) {
+    while ($f = mysqli_fetch_assoc($qf)) {
+        $fotoTambahan[$f['rumah_id']][] = $f['nama_file'];
+    }
+}
+
+// Data untuk JavaScript (galeri dan popup detail)
+$dataRumah = [];
+foreach ($daftarRumah as $r) {
+    $dataRumah[$r['id']] = [
+        'nama'      => $r['nama_tipe'],
+        'harga'     => formatHarga($r['harga']),
+        'kt'        => (int) $r['kamar_tidur'],
+        'km'        => (int) $r['kamar_mandi'],
+        'lt'        => (int) $r['luas_tanah'],
+        'lb'        => (int) $r['luas_bangunan'],
+        'deskripsi' => (string) $r['deskripsi'],
+        'foto'      => array_merge([$r['foto']], $fotoTambahan[$r['id']] ?? []),
+    ];
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,6 +56,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web</title>
     <link rel="stylesheet" href="desain.css?v=3">
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="fitur.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -25,6 +72,7 @@
             <li><a href="../koneksi/login.php" class="nav-link">Login</a></li>
         </ul>
     </nav>
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-kamar" viewBox="0 0 24 24"><path d="M3 18V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10M3 14h18M3 18v2M21 18v2M7 10h4"/></symbol>
     <symbol id="i-mandi" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2ZM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
@@ -41,86 +89,44 @@
         <button role="tab" aria-selected="false">Auckland</button>
     </div>
 
-    <!-- DAFTAR CARD -->
+    <!-- DAFTAR CARD (diambil dari database) -->
     <div class="grid">
 
-        <article class="card">
-        <div class="card__gambar">
-             <img src="asset/VERLINA1.jpeg" alt="Tipe L6">
-            <span class="panah panah--kiri"></span>
-            <span class="panah panah--kanan"></span>
-            <div class="titik"><span></span><span></span><span></span><span></span></div>
-        </div>
-        <div class="card__isi">
-            <h3 class="card__tipe">Tipe L6</h3>
-            <p class="card__label">Harga Mulai Dari</p>
-            <p class="card__harga">Rp 1,7 Miliar</p>
-            <ul class="spek">
-            <li><svg><use href="#i-kamar"/></svg>3</li>
-            <li><svg><use href="#i-mandi"/></svg>2</li>
-            <li><svg><use href="#i-tanah"/></svg>72 m²</li>
-            <li><svg><use href="#i-bangunan"/></svg>82 m²</li>
-            </ul>
-            <div class="aksi">
-            <a class="btn btn--garis" href="#">Detail Unit</a>
-            <a href="#" data-booking data-rumah="Tipe L6" class="btn btn--isi">Booking</a>
+    <?php if ($daftarRumah): ?>
+        <?php foreach ($daftarRumah as $r): ?>
+        <article class="card" data-id="<?= (int) $r['id'] ?>">
+            <div class="card__gambar">
+                <img src="asset/rumah/<?= htmlspecialchars($r['foto']) ?>" alt="<?= htmlspecialchars($r['nama_tipe']) ?>">
+                <span class="panah panah--kiri"></span>
+                <span class="panah panah--kanan"></span>
+                <div class="titik"></div>
             </div>
-        </div>
-        </article>
-
-        <article class="card">
-        <div class="card__gambar">
-            <img src="asset/VERLINA1.jpeg" alt="Tipe L7">   
-            <span class="panah panah--kiri"></span>
-            <span class="panah panah--kanan"></span>
-            <div class="titik"><span></span><span></span><span></span><span></span></div>
-        </div>
-        <div class="card__isi">
-            <h3 class="card__tipe">Tipe L7</h3>
-            <p class="card__label">Harga Mulai Dari</p>
-            <p class="card__harga">Rp 2,2 Miliar</p>
-            <ul class="spek">
-            <li><svg><use href="#i-kamar"/></svg>3</li>
-            <li><svg><use href="#i-mandi"/></svg>3</li>
-            <li><svg><use href="#i-tanah"/></svg>84 m²</li>
-            <li><svg><use href="#i-bangunan"/></svg>100 m²</li>
-            </ul>
-            <div class="aksi">
-            <a class="btn btn--garis" href="#">Detail Unit</a>
-            <a href="#" data-booking data-rumah="Tipe L7" class="btn btn--isi">Booking</a>
+            <div class="card__isi">
+                <h3 class="card__tipe"><?= htmlspecialchars($r['nama_tipe']) ?></h3>
+                <p class="card__label">Harga Mulai Dari</p>
+                <p class="card__harga"><?= formatHarga($r['harga']) ?></p>
+                <ul class="spek">
+                    <li><svg><use href="#i-kamar"/></svg><?= (int) $r['kamar_tidur'] ?></li>
+                    <li><svg><use href="#i-mandi"/></svg><?= (int) $r['kamar_mandi'] ?></li>
+                    <li><svg><use href="#i-tanah"/></svg><?= (int) $r['luas_tanah'] ?> m²</li>
+                    <li><svg><use href="#i-bangunan"/></svg><?= (int) $r['luas_bangunan'] ?> m²</li>
+                </ul>
+                <div class="aksi">
+                    <a class="btn btn--garis" href="#" data-detail="<?= (int) $r['id'] ?>">Detail Unit</a>
+                    <a href="#" data-booking data-rumah="<?= htmlspecialchars($r['nama_tipe']) ?>" class="btn btn--isi">Booking</a>
+                </div>
             </div>
-        </div>
         </article>
-
-        <article class="card">
-        <div class="card__gambar">
-            <img src="asset/VERLINA1.jpeg" alt="Tipe L8">
-            <span class="panah panah--kiri"></span>
-            <span class="panah panah--kanan"></span>
-            <div class="titik"><span></span><span></span><span></span><span></span></div>
-        </div>
-        <div class="card__isi">
-            <h3 class="card__tipe">Tipe L8</h3>
-            <p class="card__label">Harga Mulai Dari</p>
-            <p class="card__harga">Rp 3,4 Miliar</p>
-            <ul class="spek">
-            <li><svg><use href="#i-kamar"/></svg>3</li>
-            <li><svg><use href="#i-mandi"/></svg>3</li>
-            <li><svg><use href="#i-tanah"/></svg>120 m²</li>
-            <li><svg><use href="#i-bangunan"/></svg>140 m²</li>
-            </ul>
-            <div class="aksi">
-            <a class="btn btn--garis" href="#">Detail Unit</a>
-            <a href="#" data-booking data-rumah="Tipe L8" class="btn btn--isi">Booking</a>
-            </div>
-        </div>
-        </article>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>Belum ada unit yang tersedia.</p>
+    <?php endif; ?>
 
     </div>
     </div>
 
     <script>
-    // Pindah tab (hanya mengubah gaya tab aktif; isi card bisa Anda ganti sendiri)
+    // Pindah tab (hanya mengubah gaya tab aktif)
     document.querySelectorAll('.tab button').forEach(function (tombol) {
         tombol.addEventListener('click', function () {
         document.querySelectorAll('.tab button').forEach(function (t) {
@@ -130,6 +136,7 @@
         });
     });
 
+    // Efek geser miring 3D pada gambar card
     document.querySelectorAll('.card__gambar').forEach(function (wadahGambar) {
         var gambar = wadahGambar.querySelector('img');
         var rotasiX = 0;
@@ -141,6 +148,7 @@
 
         wadahGambar.addEventListener('pointerdown', function (event) {
             if (event.button !== 0) return;
+            if (event.target.closest('.panah, .titik span')) return;
 
             posisiAwalX = event.clientX;
             posisiAwalY = event.clientY;
@@ -169,8 +177,16 @@
         wadahGambar.addEventListener('pointerup', selesaiGeser);
         wadahGambar.addEventListener('pointercancel', selesaiGeser);
     });
+    </script>
 
-// bagian popup
+    <script>
+    var DATA_RUMAH = <?= json_encode($dataRumah, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
+    </script>
 
-</script>
+    <!-- Detail dulu, baru booking, supaya booking tampil di atas detail -->
+    <?php include __DIR__ . '/detail_popup.php'; ?>
+    <?php include __DIR__ . '/booking_popup.php'; ?>
+    <script src="galeri.js"></script>
+    <script src="booking.js"></script>
 </body>
+</html>

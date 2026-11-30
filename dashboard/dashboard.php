@@ -68,5 +68,6 @@ $daftarBooking = mysqli_query($koneksi, 'SELECT * FROM booking ORDER BY tanggal_
 </div>
     <a href="../halamanutama/index.php">Kembali ke Web</a>
     <a href="../koneksi/login.php">Kembali ke Login</a>
+    <a href="rumah_daftar.php">Kelola Perumahan</a>
 </body>
 </html>

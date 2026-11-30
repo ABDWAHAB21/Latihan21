@@ -1,0 +1,35 @@
+/* Galeri di card */
+.panah { cursor: pointer; }
+.titik span { cursor: pointer; transition: transform .2s, opacity .2s; }
+.titik span.aktif { background: #fff; opacity: 1; transform: scale(1.3); }
+
+/* Popup Detail Unit */
+.dt-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.65);
+    display: none; align-items: center; justify-content: center;
+    z-index: 9998; padding: 16px;
+}
+.dt-overlay.aktif { display: flex; }
+.dt-modal {
+    background: #fff; color: #222; width: 100%; max-width: 560px;
+    max-height: 92vh; overflow-y: auto; border-radius: 12px;
+    position: relative; font-family: 'Inter', sans-serif;
+}
+.dt-tutup {
+    position: absolute; top: 8px; right: 12px; z-index: 2;
+    width: 34px; height: 34px; border: none; border-radius: 50%;
+    background: rgba(255,255,255,.9); font-size: 22px; cursor: pointer;
+}
+.dt-foto { width: 100%; height: 280px; object-fit: cover; display: block; border-radius: 12px 12px 0 0; background: #eee; }
+.dt-thumbs { display: flex; gap: 8px; padding: 10px 20px 0; overflow-x: auto; }
+.dt-thumbs img {
+    width: 64px; height: 48px; object-fit: cover; border-radius: 6px;
+    cursor: pointer; opacity: .6; border: 2px solid transparent; flex: none;
+}
+.dt-thumbs img.aktif { opacity: 1; border-color: #0d6efd; }
+.dt-isi { padding: 16px 20px 22px; }
+.dt-isi h2 { margin: 0 0 4px; font-size: 22px; }
+.dt-harga { font-size: 18px; font-weight: 700; color: #0d6efd; margin: 0 0 12px; }
+.dt-spek { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 14px; }
+.dt-deskripsi { font-size: 14px; line-height: 1.6; white-space: pre-line; margin: 0 0 16px; color: #444; }
+.dt-booking { display: block; text-align: center; padding: 12px; background: #0d6efd; color: #fff; border-radius: 8px; text-decoration: none; }
